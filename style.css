@@ -114,7 +114,10 @@ footer {
   text-decoration: none;
   border-radius: 999px;
   font-weight: bold;
-  margin-left: 45%;
+  display: block;
+  width: fit-content;
+  margin: 20px auto 0;
+  text-align: center;
 }
 
 #q1 {
@@ -313,6 +316,25 @@ h2 {
 
   .events-text {
     padding: 28px 22px;
+    align-items: center;
+  }
+
+  .events-text h2,
+  .events-text p {
+    text-align: center;
+  }
+
+  .events-text h2 {
+    font-size: 1.6rem;
+  }
+
+  /* hero plus court sur mobile */
+  .yop img {
+    height: 260px;
+  }
+
+  .yop h1 {
+    font-size: 1.8rem;
   }
 }
 
@@ -413,7 +435,7 @@ h2 {
 }
 
 @media (max-width: 600px) {
-  .elysium-cards- {
+  .elysium-cards-grid {
     grid-template-columns: 1fr;
   }
 }

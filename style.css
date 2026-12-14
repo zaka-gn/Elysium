@@ -230,33 +230,90 @@ h2 {
   color: #C5A059;
 }
 
+.events {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  background-color: #161616;
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  margin: 40px auto;
+  padding: 0;
+  max-width: 1100px;
+  width: calc(100% - 40px);
+}
+
+.events-media {
+  flex: 1 1 45%;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.events-media img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+  display: block;
+}
+
+.events-text {
+  flex: 1 1 55%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 36px;
+  background-color: #161616;
+}
+
+.events-text h2 {
+  font-family: 'Cinzel', serif;
+  color: #C5A059;
+  text-align: left;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+}
+
 .events-text p {
-  text-align: center;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: larger;
+  text-align: left;
+  font-family: 'Montserrat', Arial, Helvetica, sans-serif;
+  font-size: 1.05rem;
+  color: #d8d8d8;
+  line-height: 1.7;
+  margin: 0 0 8px;
 }
 
 .events-text a {
   display: inline-block;
-  margin-top: 1px;
-  padding: 12px 25px;
+  margin-top: 18px;
+  padding: 12px 28px;
   background-color: #C5A059;
-  color: black;
+  color: #161616;
   text-decoration: none;
   border-radius: 999px;
   font-weight: bold;
+  letter-spacing: 1px;
 }
 
-.events {
-  position: relative;
-  background-color: #c3a26438;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  margin-top: 18px;
-  padding: 30px;
-  width: 900px;
-  margin-left: 15%;
+@media (max-width: 700px) {
+  .events {
+    flex-direction: column;
+  }
+
+  .events-media,
+  .events-media img {
+    min-height: 220px;
+  }
+
+  .events-text {
+    padding: 28px 22px;
+  }
 }
 
 .elysium-cards-grid {
@@ -661,4 +718,28 @@ h2 {
 
 #tr{
     animation: pulse 1.5s infinite;
+}
+
+/* ===== RTL : page Contact (dir="rtl" sur <html>) ===== */
+/* La grille s'inverse automatiquement : infos/téléphone à droite, formulaire à gauche.
+   On ne corrige que les propriétés directionnelles écrites en dur pour le LTR. */
+[dir="rtl"] .ely-res-info {
+  border-right: none;
+  border-left: 1px solid rgba(197, 160, 89, 0.2);
+  padding-right: 0;
+  padding-left: 30px;
+}
+
+[dir="rtl"] .ely-res-icon {
+  margin-right: 0;
+  margin-left: 15px;
+}
+
+@media (max-width: 900px) {
+  [dir="rtl"] .ely-res-info {
+    border-left: none;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+    padding-left: 0;
+    padding-bottom: 30px;
+  }
 }
